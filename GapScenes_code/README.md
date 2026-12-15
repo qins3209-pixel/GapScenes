@@ -2,7 +2,7 @@
 
 ## Dataset construction and technical validation
 
-This package accompanies the 990-patch GapScenes dataset from eight forest sites in the United States and France. It contains the processing and U-Net routines adapted for the public file layout, together with the compact arrays used to evaluate the models. Run all commands from the repository root, the folder containing `reproduce.py`. Use a new output directory for each dataset version.
+This package accompanies the 990-patch GapScenes dataset from eight forest sites in the United States and France. It contains the processing and U-Net routines adapted for the public file layout, together with the compact arrays used to evaluate the models. Run the commands from the folder containing `reproduce.py`. If you downloaded the entire repository, open `GapScenes_code/` first. Use a new output directory for each dataset version.
 
 ## Choose a workflow
 
@@ -10,7 +10,7 @@ This package accompanies the 990-patch GapScenes dataset from eight forest sites
 |---|---|---|
 | Reproduce Tables 1–3 and the pooled results | This repository, including `benchmark/`, and NumPy | Section 1 |
 | Check the dataset | The relevant data packages and matching Figshare documentation | Section 2 |
-| Run inference with the 21 trained U-Net models | The test data, matching documentation and `GapScenes_weights_v9.zip` from the GitHub release | Section 3 |
+| Run inference with the 21 trained U-Net models | The test data, matching documentation and [GapScenes_weights_v9.zip](./GapScenes_weights_v9.zip) in this folder | Section 3 |
 | Retrain the models | Training data and documentation, plus test data for evaluation | Section 4 |
 | Rebuild labels or seasonal composites for a parent tile | Original aligned source inputs or access to Earth Engine, depending on the step | Section 5 |
 
@@ -72,9 +72,12 @@ At 1 m, the paired mask requires valid CHM and label values and at least 95 vali
 
 ## 3. Run inference with the saved weights
 
-Download `GapScenes_weights_v9.zip` from the release assets, together with the test data from all five sources, the test labels, masks and documentation from Figshare. Set `GAPSCENES_DATASET` as in section 2. Extract the weights and set `GAPSCENES_RUN` to the directory that directly contains `checkpoints/` and `manifest.csv`. The example uses PowerShell. On Linux, use the corresponding export command.
+The [trained weights](./GapScenes_weights_v9.zip) are included alongside `reproduce.py`. Download the test data for all five imagery sources, labels, masks and documentation from Figshare. Set `GAPSCENES_DATASET` as in section 2. Extract the ZIP once into the parent directory so that `GapScenes_weights/` and `GapScenes_code/` are adjacent. Set `GAPSCENES_RUN` to the extracted folder containing `checkpoints/` and `manifest.csv`.
 
-~~~
+In PowerShell, run the first command only if you have not already extracted the weights. On Linux or macOS, use `unzip GapScenes_weights_v9.zip -d ..` and `export GAPSCENES_RUN="$PWD/../GapScenes_weights"` instead of the first two lines.
+
+~~~powershell
+Expand-Archive -LiteralPath ./GapScenes_weights_v9.zip -DestinationPath ..
 $env:GAPSCENES_RUN = (Resolve-Path ../GapScenes_weights).Path
 python verify.py ../GapScenes_weights
 python model/load_model.py
