@@ -1,0 +1,8 @@
+# Use Python 3.11. For the offline report, NumPy alone is sufficient.
+numpy==2.4.6
+rasterio==1.4.4
+affine==3.0.0
+shapely==2.1.2
+geopandas==1.1.4
+# Install a suitable CUDA build of torch==2.7.1 separately for training/inference.
+# For optional live exports only, also install earthengine-api and requests.
